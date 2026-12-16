@@ -1,0 +1,20 @@
+pkgbase = anyprint
+	pkgdesc = Desktop workflow for Cura and XYZ da Vinci 3D printers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Issemir/anyprint
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	depends = python>=3.10
+	depends = pyside6
+	depends = python-pycryptodome
+	depends = coreutils
+	optdepends = cura-bin: model preparation and slicing
+	optdepends = plasma-workspace: KDE Plasma print-status widget
+	source = anyprint-0.1.0.tar.gz::https://github.com/Issemir/anyprint/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = anyprint

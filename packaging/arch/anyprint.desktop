@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AnyPrint
+Comment=Prepare and monitor XYZ da Vinci prints
+Exec=anyprint
+Icon=applications-graphics
+Terminal=false
+Categories=Graphics;3DGraphics;Utility;

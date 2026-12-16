@@ -1,0 +1,32 @@
+pkgname=anyprint
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Desktop workflow for Cura and XYZ da Vinci 3D printers"
+arch=('any')
+url="https://github.com/Issemir/anyprint"
+license=('MIT')
+depends=('python>=3.10' 'pyside6' 'python-pycryptodome' 'coreutils')
+makedepends=('python-build' 'python-installer' 'python-setuptools')
+optdepends=(
+  'cura-bin: model preparation and slicing'
+  'plasma-workspace: KDE Plasma print-status widget'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 packaging/arch/anyprint.desktop \
+    "$pkgdir/usr/share/applications/anyprint.desktop"
+  install -Dm644 packaging/plasma/org.anyprint.printstatus/metadata.json \
+    "$pkgdir/usr/share/plasma/plasmoids/org.anyprint.printstatus/metadata.json"
+  install -Dm644 packaging/plasma/org.anyprint.printstatus/contents/ui/main.qml \
+    "$pkgdir/usr/share/plasma/plasmoids/org.anyprint.printstatus/contents/ui/main.qml"
+}

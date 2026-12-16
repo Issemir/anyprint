@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "AnyPrint contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Shows live print status from AnyPrint",
+        "Icon": "printer",
+        "Id": "org.anyprint.printstatus",
+        "License": "MIT",
+        "Name": "AnyPrint Print Status",
+        "Version": "1.0.0",
+        "Website": "https://github.com/Issemir/anyprint"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
